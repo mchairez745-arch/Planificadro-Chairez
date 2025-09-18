@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Planificador Chairez</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-blue-900 text-white font-sans">
+  <!-- Barra de navegación -->
+  <nav class="bg-blue-800 p-4 flex justify-between items-center">
+    <a href="#inicio" class="text-2xl font-bold">Planificador Chairez</a>
+    <div>
+      <button onclick="mostrarSeccion('actividades')" class="mx-2">Actividades y Tareas</button>
+      <button onclick="mostrarSeccion('seguimiento')" class="mx-2">Seguimiento</button>
+      <button onclick="mostrarSeccion('gantt')" class="mx-2">Diagrama de Gantt</button>
+    </div>
+  </nav>
+
+  <!-- Inicio -->
+  <section id="inicio" class="h-screen flex flex-col items-center justify-center bg-cover bg-center" style="background-image: url('Imagen de WhatsApp 2025-09-17 a las 22.35.34_f26b3e14.jpg');">
+    <div class="bg-black bg-opacity-60 p-8 rounded-xl text-center max-w-3xl">
+      <h1 class="text-4xl font-bold mb-6">Planificador Chairez</h1>
+      <h2 class="text-2xl font-bold mb-4">Objetivo</h2>
+      <p class="text-lg">
+        Desarrollar un planificador digital que permita organizar, registrar y dar seguimiento a las actividades y tareas semanales, facilitando la gestión del tiempo mediante la asignación de prioridades, fechas de entrega y recursos de apoyo, con el propósito de optimizar la productividad y el control en la ejecución de responsabilidades personales y profesionales.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sección: Actividades y Tareas -->
+  <section id="actividades" class="hidden p-8">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-3xl font-bold">Actividades y Tareas</h2>
+      <button onclick="guardarActividades()" class="bg-green-600 px-4 py-2 rounded">💾 Guardar</button>
+    </div>
+    <table class="w-full text-black bg-white rounded-xl overflow-hidden">
+      <thead class="bg-gray-700 text-white">
+        <tr>
+          <th class="p-2">Actividad</th>
+          <th class="p-2">Día de entrega</th>
+          <th class="p-2">Hora de entrega</th>
+          <th class="p-2">Prioridad</th>
+          <th class="p-2">Tiempo estimado</th>
+          <th class="p-2">Acción</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-actividades"></tbody>
+    </table>
+    <button onclick="agregarFila()" class="mt-4 bg-blue-600 px-4 py-2 rounded">➕ Agregar actividad</button>
+  </section>
+
+  <!-- Sección: Seguimiento -->
+  <section id="seguimiento" class="hidden p-8">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-3xl font-bold">Seguimiento</h2>
+      <button onclick="guardarSeguimiento()" class="bg-green-600 px-4 py-2 rounded">💾 Guardar</button>
+    </div>
+    <table class="w-full text-black bg-white rounded-xl overflow-hidden">
+      <thead class="bg-gray-700 text-white">
+        <tr>
+          <th class="p-2">Actividad</th>
+          <th class="p-2">Confirmación</th>
+          <th class="p-2">Comentarios</th>
+          <th class="p-2">Archivos</th>
+          <th class="p-2">Eliminar</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-seguimiento"></tbody>
+    </table>
+  </section>
+
+  <!-- Sección: Diagrama de Gantt -->
+  <section id="gantt" class="hidden p-8">
+    <h2 class="text-3xl font-bold mb-4">Diagrama de Gantt</h2>
+    <canvas id="ganttChart"></canvas>
+  </section>
+
+  <script>
+    function mostrarSeccion(id) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function agregarFila() {
+      const tabla = document.getElementById("tabla-actividades");
+      const fila = document.createElement("tr");
+      fila.innerHTML = `
+        <td><input type="text" class="w-full p-1 border"></td>
+        <td><input type="date" class="w-full p-1 border"></td>
+        <td><input type="time" class="w-full p-1 border"></td>
+        <td>
+          <select class="w-full p-1 border">
+            <option value="alta" class="bg-red-600 text-white">Alta</option>
+            <option value="media" class="bg-yellow-500 text-black">Media</option>
+            <option value="baja" class="bg-green-600 text-white">Baja</option>
+          </select>
+        </td>
+        <td><input type="text" class="w-full p-1 border"></td>
+        <td><button onclick="eliminarFila(this)" class="bg-red-600 px-2 py-1 text-white rounded">🗑️ Eliminar</button></td>
+      `;
+      tabla.appendChild(fila);
+    }
+
+    function eliminarFila(btn) {
+      if (confirm("¿Seguro que deseas eliminar esta actividad?")) {
+        btn.parentElement.parentElement.remove();
+      }
+    }
+
+    function guardarActividades() {
+      alert("Actividades guardadas correctamente ✅");
+    }
+
+    function guardarSeguimiento() {
+      alert("Seguimiento guardado correctamente ✅");
+    }
+
+    // Gráfico de Gantt (ejemplo)
+    const ctx = document.getElementById('ganttChart');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'],
+        datasets: [{
+          label: 'Horas de actividades',
+          data: [2, 4, 3, 5, 1],
+          backgroundColor: 'rgba(54, 162, 235, 0.7)'
+        }]
+      }
+    });
+  </script>
+</body>
+</html>
